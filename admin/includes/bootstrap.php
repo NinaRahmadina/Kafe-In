@@ -4,7 +4,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_name('kafein_admin_session');
     session_start();
 }
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../../config/db.php';
 
 function e(mixed $value): string {
     return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
