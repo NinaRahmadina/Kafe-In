@@ -71,9 +71,6 @@ INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga)
 SELECT k.id_kategori,'Matcha Latte','Matcha lembut dengan susu segar.',22000 FROM kategori_menu k
 WHERE k.nama_kategori='Non-Kopi' AND NOT EXISTS (SELECT 1 FROM menu WHERE nama_menu='Matcha Latte') LIMIT 1;
 INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga)
-SELECT k.id_kategori,'Chocolate Milk','Cokelat creamy untuk teman santai.',19000 FROM kategori_menu k
-WHERE k.nama_kategori='Non-Kopi' AND NOT EXISTS (SELECT 1 FROM menu WHERE nama_menu='Chocolate Milk') LIMIT 1;
-INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga)
 SELECT k.id_kategori,'Roti Bakar Cokelat','Roti hangat dengan cokelat lumer.',12000 FROM kategori_menu k
 WHERE k.nama_kategori='Camilan' AND NOT EXISTS (SELECT 1 FROM menu WHERE nama_menu='Roti Bakar Cokelat') LIMIT 1;
 INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga)
