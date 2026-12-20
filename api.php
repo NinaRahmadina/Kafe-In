@@ -65,7 +65,7 @@ try {
     out(['ok' => true, 'message' => 'Pesanan berhasil disimpan.', 'order' => ['id' => $orderId, 'code' => $code, 'status' => 'Diproses', 'total' => $total]]);
   }
   if ($action === 'reviews' && $_SERVER['REQUEST_METHOD'] === 'GET') {
-    $rows = $pdo->query('SELECT id_ulasan AS id,nama AS name,rating,isi_ulasan AS text,dibuat_pada AS date FROM ulasan ORDER BY dibuat_pada DESC LIMIT 60')->fetchAll();
+    $rows = $pdo->query('SELECT id_ulasan AS id,nama AS name,rating,isi_ulasan AS text,nama_menu AS menu,dibuat_pada AS date FROM ulasan ORDER BY dibuat_pada DESC LIMIT 60')->fetchAll();
     out(['ok' => true, 'data' => $rows]);
   }
   if ($action === 'reviews' && $_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -73,11 +73,25 @@ try {
     $name = trim((string)($d['name'] ?? ''));
     $rating = (int)($d['rating'] ?? 0);
     $review = trim((string)($d['text'] ?? ''));
+    $orderCode = trim((string)($d['order_code'] ?? ''));
+    $menuId = (int)($d['menu_id'] ?? 0);
     if (mb_strlen($name) < 2 || mb_strlen($name) > 50) out(['ok' => false, 'message' => 'Nama harus terdiri dari 2–50 karakter.'], 422);
     if ($rating < 1 || $rating > 5) out(['ok' => false, 'message' => 'Pilih rating dari 1 sampai 5.'], 422);
     if (mb_strlen($review) < 10 || mb_strlen($review) > 500) out(['ok' => false, 'message' => 'Ulasan harus terdiri dari 10–500 karakter.'], 422);
-    $st = $pdo->prepare('INSERT INTO ulasan (nama,rating,isi_ulasan) VALUES (?,?,?)');
-    $st->execute([$name, $rating, $review]);
+    $st = $pdo->prepare(
+    'INSERT INTO ulasan
+    (nama,rating,isi_ulasan,id_pesanan,id_menu,nama_menu)
+    VALUES (?,?,?,?,?,?)'
+);
+
+$st->execute([
+    $name,
+    $rating,
+    $review,
+    $ord['id_pesanan'],
+    $menuId,
+    $ord['nama_menu']
+]);
     out(['ok' => true, 'message' => 'Ulasan berhasil disimpan.']);
   }
   if ($action === 'orders') {
