@@ -1,3 +1,3 @@
 <?php
-header('Location: pelanggan/index.php');
+header('Location: index.html');
 exit;
