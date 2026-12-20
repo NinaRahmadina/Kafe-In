@@ -418,6 +418,25 @@
                 })),
               }),
             });
+            try {
+              const prev = JSON.parse(
+                localStorage.getItem("kafein_reviewable") || "{}",
+              );
+              localStorage.setItem(
+                "kafein_reviewable",
+                JSON.stringify({
+                  name: customer.name,
+                  items: [
+                    ...(prev.items || []),
+                    ...cartLines(items).map((x) => ({
+                      code: result.order.code,
+                      id: Number(x.id),
+                      name: x.name,
+                    })),
+                  ],
+                }),
+              );
+            } catch (_) {}
             localStorage.removeItem(CART_KEY);
             sessionStorage.removeItem("kafein_customer");
             updateCartCount();
@@ -468,11 +487,41 @@
     } catch (e) {
       grid.innerHTML = `<div class="empty">Ulasan dari server belum dapat dimuat. ${safeText(e.message)} Pastikan database dan tabel <code>ulasan</code> sudah disiapkan.</div>`;
     }
+    const menuSel = document.getElementById("reviewMenu");
+    const readOrdered = () => {
+      try {
+        return JSON.parse(localStorage.getItem("kafein_reviewable") || "{}");
+      } catch (_) {
+        return {};
+      }
+    };
+    const fillMenus = () => {
+      const saved = readOrdered(),
+        list = saved.items || [];
+      menuSel.innerHTML = list.length
+        ? '<option value="">Pilih menu yang baru dipesan</option>' +
+          list
+            .map(
+              (i) =>
+                `<option value="${safeText(i.code)}|${Number(i.id)}">${safeText(i.name)}</option>`,
+            )
+            .join("")
+        : '<option value="">Belum ada pesanan. Pesan menu dulu untuk memberi ulasan.</option>';
+      const nameInput = document.getElementById("reviewName");
+      if (saved.name && !nameInput.value) nameInput.value = saved.name;
+    };
+    fillMenus();
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("reviewName").value.trim(),
         rating = Number(document.getElementById("reviewRating").value),
         text = document.getElementById("reviewText").value.trim();
+      const [order_code, menuIdRaw] = menuSel.value.split("|"),
+        menu_id = Number(menuIdRaw);
+      if (!order_code || !menu_id) {
+        msg.textContent = "Pilih menu yang ingin diulas.";
+        return;
+      }
       if (name.length < 2 || name.length > 50) {
         msg.textContent = "Nama harus terdiri dari 2–50 karakter.";
         return;
@@ -490,10 +539,18 @@
       try {
         const result = await api("api.php?action=reviews", {
           method: "POST",
-          body: JSON.stringify({ name, rating, text }),
+          body: JSON.stringify({ name, rating, text, order_code, menu_id }),
         });
         msg.textContent = result.message;
         form.reset();
+        try {
+          const saved = readOrdered();
+          saved.items = (saved.items || []).filter(
+            (i) => !(i.code === order_code && i.id === menu_id),
+          );
+          localStorage.setItem("kafein_reviewable", JSON.stringify(saved));
+        } catch (_) {}
+        fillMenus();
         const latest = await api("api.php?action=reviews");
         render(latest.data);
         showToast("Ulasan berhasil disimpan");
