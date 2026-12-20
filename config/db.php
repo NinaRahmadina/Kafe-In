@@ -1,7 +1,7 @@
-
 <?php
-$host = '127.0.0.1';
-$dbname = 'kafe-in';
+declare(strict_types=1);
+$host = 'localhost';
+$dbname = 'kafein';
 $username = 'root';
 $password = '';
 
