@@ -57,7 +57,6 @@ INSERT INTO `menu` (`id_menu`, `id_kategori`, `nama_menu`, `deskripsi`, `harga`,
 (2, 1, 'Es Kopi Susu', 'Kopi susu segar dengan gula aren.', 16000, 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85', 1, '2026-12-15 16:16:09'),
 (3, 1, 'Americano', 'Espresso dengan rasa tegas.', 14000, 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=85', 1, '2026-12-15 16:16:09'),
 (4, 2, 'Matcha Latte', 'Matcha lembut dengan susu segar.', 22000, 'https://pepstop.se/cdn/shop/files/Matchapepstop_sommar.jpg?v=1780575447&width=900', 1, '2026-12-15 16:16:09'),
-(5, 2, 'Chocolate Milk', 'Cokelat creamy untuk teman santai.', 19000, 'https://ijavacafe.com/pluto-images/funnel/images/5e28f7da-387c-4dc7-a1d0-5023b5fb8a82?fit=cover&w=810', 1, '2026-12-15 16:16:09'),
 (6, 3, 'Roti Bakar Cokelat', 'Roti hangat dengan cokelat lumer.', 12000, 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=85', 1, '2026-12-15 16:16:10'),
 (7, 3, 'Croissant', 'Pastry renyah dengan lapisan buttery.', 15000, 'https://tb-static.uber.com/prod/image-proc/processed_images/38715084f80b0fbf968fa071c1fcc875/8dc943a74b6bb40c68ebe46123465da2.jpeg', 1, '2026-12-15 16:16:10'),
 (8, 3, 'Kentang Goreng', 'Camilan gurih untuk menemani kopi.', 17000, 'https://b.zmtcdn.com/data/pictures/4/22591574/6a14ff8e5546017af39054196f4a36f5_o2_featured_v2.jpg', 1, '2026-12-15 16:16:10'),
@@ -66,9 +65,6 @@ INSERT INTO `menu` (`id_menu`, `id_kategori`, `nama_menu`, `deskripsi`, `harga`,
 (11, 1, 'Cold Brew', 'Kopi seduh dingin dengan rasa halus dan segar.', 21000, 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=85', 1, '2026-12-20 06:07:30'),
 (12, 1, 'Vanilla Latte', 'Latte creamy dengan aroma vanilla.', 23000, 'https://images.unsplash.com/photo-1744296357005-817be7239f36?auto=format&fit=crop&w=700&q=85', 1, '2026-12-20 06:07:30'),
 (13, 2, 'Strawberry Matcha', 'Matcha dingin dengan lapisan stroberi.', 25000, 'https://pepstop.se/cdn/shop/files/Matchapepstop_sommar.jpg?v=1780575447&width=900', 1, '2026-12-20 06:07:31'),
-(14, 2, 'Strawberry Smoothie', 'Minuman stroberi dingin yang segar.', 22000, 'https://ijavacafe.com/pluto-images/funnel/images/5e28f7da-387c-4dc7-a1d0-5023b5fb8a82?fit=cover&w=810', 1, '2026-12-20 06:07:31'),
-(15, 2, 'Lemon Tea', 'Teh dingin dengan lemon segar.', 15000, 'https://ijavacafe.com/pluto-images/funnel/images/5e28f7da-387c-4dc7-a1d0-5023b5fb8a82?fit=cover&w=810', 1, '2026-12-20 06:07:31'),
-(16, 2, 'Chocolate Frappe', 'Minuman cokelat dingin dengan tekstur blended.', 24000, 'https://ijavacafe.com/pluto-images/funnel/images/5e28f7da-387c-4dc7-a1d0-5023b5fb8a82?fit=cover&w=810', 1, '2026-12-20 06:07:31'),
 (17, 7, 'Chicken Burger', 'Burger ayam dengan sayuran dan saus khas.', 28000, 'https://b.zmtcdn.com/data/pictures/4/22591574/6a14ff8e5546017af39054196f4a36f5_o2_featured_v2.jpg', 1, '2026-12-20 06:07:31'),
 (18, 7, 'Club Sandwich', 'Roti lapis dengan isian sayur dan protein.', 26000, 'https://b.zmtcdn.com/data/pictures/4/22591574/6a14ff8e5546017af39054196f4a36f5_o2_featured_v2.jpg', 1, '2026-12-20 06:07:31'),
 (19, 7, 'Pizza Mini', 'Pizza mini dengan topping keju dan sayuran.', 25000, 'https://b.zmtcdn.com/data/pictures/4/22591574/6a14ff8e5546017af39054196f4a36f5_o2_featured_v2.jpg', 1, '2026-12-20 06:07:31'),
@@ -97,6 +93,9 @@ CREATE TABLE `ulasan` (
   `nama` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `rating` tinyint UNSIGNED NOT NULL,
   `isi_ulasan` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `id_pesanan` bigint UNSIGNED DEFAULT NULL,
+  `id_menu` int UNSIGNED DEFAULT NULL,
+  `nama_menu` varchar(120) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -125,7 +124,8 @@ ALTER TABLE `pesanan`
 
 ALTER TABLE `ulasan`
   ADD PRIMARY KEY (`id_ulasan`),
-  ADD KEY `idx_ulasan_tanggal` (`dibuat_pada`);
+  ADD KEY `idx_ulasan_tanggal` (`dibuat_pada`),
+  ADD UNIQUE KEY `uniq_ulasan_pesanan_menu` (`id_pesanan`,`id_menu`);
 
 ALTER TABLE `admin`
   MODIFY `id_admin` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
@@ -142,8 +142,6 @@ ALTER TABLE `menu`
 ALTER TABLE `pesanan`
   MODIFY `id_pesanan` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
-ALTER TABLE `ulasan`
-  MODIFY `id_ulasan` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
 ALTER TABLE `detail_pesanan`
   ADD CONSTRAINT `fk_detail_menu` FOREIGN KEY (`id_menu`) REFERENCES `menu` (`id_menu`) ON DELETE SET NULL ON UPDATE CASCADE,
@@ -152,4 +150,11 @@ ALTER TABLE `detail_pesanan`
 ALTER TABLE `menu`
   ADD CONSTRAINT `fk_menu_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `kategori_menu` (`id_kategori`) ON DELETE SET NULL ON UPDATE CASCADE;
 COMMIT;
+
+ALTER TABLE `ulasan`
+  ADD COLUMN `id_pesanan` bigint UNSIGNED NULL AFTER `isi_ulasan`,
+  ADD COLUMN `id_menu` int UNSIGNED NULL AFTER `id_pesanan`,
+  ADD COLUMN `nama_menu` varchar(120) NULL AFTER `id_menu`,
+  ADD UNIQUE KEY `uniq_ulasan_pesanan_menu` (`id_pesanan`,`id_menu`);
+
 
