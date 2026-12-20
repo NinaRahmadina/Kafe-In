@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+
 $host = 'localhost';
 $dbname = 'kafein';
 $username = 'root';
@@ -17,5 +18,7 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    die('Detail error: ' . $e->getMessage());
+    error_log($e->getMessage());
+    http_response_code(500);
+    exit('Koneksi database gagal. Silakan hubungi administrator.');
 }
