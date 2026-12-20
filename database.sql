@@ -3,6 +3,7 @@ START TRANSACTION;
 SET time_zone = "+00:00";
 
 CREATE DATABASE kafein;
+USE kafein;
 
 CREATE TABLE `admin` (
   `id_admin` int UNSIGNED NOT NULL,
