@@ -2347,3 +2347,37 @@ body:not(.subpage-open) .hero-art .art-sticker {
 .home-product-image img {
   display: block;
 }
+
+#page-content.section:has(.home-catalog) {
+    padding: 0;
+}
+
+/* Perataan konten notifikasi pesanan berhasil */
+.order-success {
+  width: 100%;
+  max-width: 560px;
+  margin: 25px auto;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.order-success > .kicker {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.order-success .success-icon {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.order-success h2,
+.order-success > p {
+  text-align: center;
+}
+
+.home-category .category-symbol i {
+  color: var(--green);
+  font-size: 21px;
+}

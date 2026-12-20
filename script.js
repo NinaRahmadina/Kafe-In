@@ -26,7 +26,8 @@
     const countEl = document.getElementById("cartActionCount");
     const totalEl = document.getElementById("cartActionTotal");
     if (bar) {
-      bar.hidden = count === 0;
+      bar.hidden =
+        count === 0 || document.body.classList.contains("subpage-open");
       if (countEl) countEl.textContent = `${count} item dipilih`;
       if (totalEl) {
         const total = homeMenuRows.reduce(
@@ -168,6 +169,22 @@
     }
   }
 
+  function getCategoryIcon(category) {
+    const name = String(category).toLowerCase().trim();
+
+    const icons = {
+      semua: "fa-solid fa-layer-group",
+      kopi: "fa-solid fa-mug-hot",
+      "non-kopi": "fa-solid fa-glass-water",
+      makanan: "fa-solid fa-utensils",
+      camilan: "fa-solid fa-cookie-bite",
+      dessert: "fa-solid fa-cake-candles",
+      pastry: "fa-solid fa-bread-slice",
+    };
+
+    return `<i class="${icons[name] || "fa-solid fa-utensils"}"></i>`;
+  }
+
   async function loadHomeMenu() {
     const target = document.getElementById("homeProducts");
     const cats = document.getElementById("homeCategories");
@@ -182,7 +199,10 @@
       cats.innerHTML = categories
         .map(
           (c, i) =>
-            `<button class="home-category ${i === 0 ? "active" : ""}" type="button" data-category="${safeText(c)}"><span class="category-symbol">${i === 0 ? "✿" : "☕"}</span><small>${safeText(c)}</small></button>`,
+            `<button class="home-category ${i === 0 ? "active" : ""}" type="button" data-category="${safeText(c)}">
+              <span class="category-symbol">${getCategoryIcon(c)}</span>
+              <small>${safeText(c)}</small>
+            </button>`,
         )
         .join("");
       cats.querySelectorAll("button").forEach((btn) =>
