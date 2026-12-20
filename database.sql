@@ -122,12 +122,7 @@ SELECT k.id_kategori,'Vanilla Latte','Latte creamy dengan aroma vanilla.',23000,
 -- Tambahan minuman non-kopi.
 INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga,gambar)
 SELECT k.id_kategori,'Strawberry Matcha','Matcha dingin dengan lapisan stroberi.',25000,'https://pepstop.se/cdn/shop/files/Matchapepstop_sommar.jpg?v=1780575447&width=900' FROM kategori_menu k WHERE k.nama_kategori='Non-Kopi' AND NOT EXISTS(SELECT 1 FROM menu WHERE nama_menu='Strawberry Matcha') LIMIT 1;
-INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga,gambar)
-SELECT k.id_kategori,'Strawberry Smoothie','Minuman stroberi dingin yang segar.',22000,'https://ijavacafe.com/pluto-images/funnel/images/5e28f7da-387c-4dc7-a1d0-5023b5fb8a82?fit=cover&w=810' FROM kategori_menu k WHERE k.nama_kategori='Non-Kopi' AND NOT EXISTS(SELECT 1 FROM menu WHERE nama_menu='Strawberry Smoothie') LIMIT 1;
-INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga,gambar)
-SELECT k.id_kategori,'Lemon Tea','Teh dingin dengan lemon segar.',15000,'https://ijavacafe.com/pluto-images/funnel/images/5e28f7da-387c-4dc7-a1d0-5023b5fb8a82?fit=cover&w=810' FROM kategori_menu k WHERE k.nama_kategori='Non-Kopi' AND NOT EXISTS(SELECT 1 FROM menu WHERE nama_menu='Lemon Tea') LIMIT 1;
-INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga,gambar)
-SELECT k.id_kategori,'Chocolate Frappe','Minuman cokelat dingin dengan tekstur blended.',24000,'https://ijavacafe.com/pluto-images/funnel/images/5e28f7da-387c-4dc7-a1d0-5023b5fb8a82?fit=cover&w=810' FROM kategori_menu k WHERE k.nama_kategori='Non-Kopi' AND NOT EXISTS(SELECT 1 FROM menu WHERE nama_menu='Chocolate Frappe') LIMIT 1;
+
 
 -- Tambahan makanan dan pastry.
 INSERT INTO menu (id_kategori,nama_menu,deskripsi,harga,gambar)
