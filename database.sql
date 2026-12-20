@@ -11,18 +11,9 @@ CREATE TABLE `admin` (
   `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `admin`
---
 
 INSERT INTO `admin` (`id_admin`, `username`, `password`, `dibuat_pada`) VALUES
 (1, 'admin@kafein.test', '$2y$10$np3aiIsoYXFkqsrlU0.D1u.SqfTeURTg0Von4SaQisPhrIkqx5f5q', '2026-12-16 08:11:48');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `detail_pesanan`
---
 
 CREATE TABLE `detail_pesanan` (
   `id_detail` bigint UNSIGNED NOT NULL,
@@ -34,20 +25,11 @@ CREATE TABLE `detail_pesanan` (
   `subtotal` int UNSIGNED NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `kategori_menu`
---
 
 CREATE TABLE `kategori_menu` (
   `id_kategori` int UNSIGNED NOT NULL,
   `nama_kategori` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `kategori_menu`
---
 
 INSERT INTO `kategori_menu` (`id_kategori`, `nama_kategori`) VALUES
 (3, 'Camilan'),
@@ -56,12 +38,6 @@ INSERT INTO `kategori_menu` (`id_kategori`, `nama_kategori`) VALUES
 (7, 'Makanan'),
 (2, 'Non-Kopi'),
 (8, 'Pastry');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `menu`
---
 
 CREATE TABLE `menu` (
   `id_menu` int UNSIGNED NOT NULL,
@@ -74,9 +50,6 @@ CREATE TABLE `menu` (
   `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `menu`
---
 
 INSERT INTO `menu` (`id_menu`, `id_kategori`, `nama_menu`, `deskripsi`, `harga`, `gambar`, `aktif`, `dibuat_pada`) VALUES
 (1, 1, 'Kopi Latte', 'Espresso lembut dengan susu creamy.', 18000, 'https://images.unsplash.com/photo-1744296357005-817be7239f36?auto=format&fit=crop&w=700&q=85', 1, '2026-12-15 16:16:09'),
@@ -103,11 +76,6 @@ INSERT INTO `menu` (`id_menu`, `id_kategori`, `nama_menu`, `deskripsi`, `harga`,
 (22, 9, 'Brownies Cokelat', 'Brownies cokelat pekat dengan tekstur fudgy.', 18000, 'https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcontain%2Cformat%3Dauto/https%3A/doordash-static.s3.amazonaws.com/media/store/header/824ff659-e75d-4e8e-b5ac-09ad1e1b9bc2.png', 1, '2026-12-20 06:07:31'),
 (23, 9, 'Chocolate Cake', 'Potongan cake cokelat dengan lapisan krim.', 23000, 'https://img.cdn4dd.com/cdn-cgi/image/fit%3Dcontain%2Cformat%3Dauto/https%3A/doordash-static.s3.amazonaws.com/media/store/header/824ff659-e75d-4e8e-b5ac-09ad1e1b9bc2.png', 1, '2026-12-20 06:07:31');
 
--- --------------------------------------------------------
-
---
--- Table structure for table `pesanan`
---
 
 CREATE TABLE `pesanan` (
   `id_pesanan` bigint UNSIGNED NOT NULL,
@@ -123,12 +91,6 @@ CREATE TABLE `pesanan` (
   `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- --------------------------------------------------------
-
---
--- Table structure for table `ulasan`
---
-
 CREATE TABLE `ulasan` (
   `id_ulasan` bigint UNSIGNED NOT NULL,
   `nama` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -137,113 +99,56 @@ CREATE TABLE `ulasan` (
   `dibuat_pada` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
---
--- Indexes for dumped tables
---
-
---
--- Indexes for table `admin`
---
 ALTER TABLE `admin`
   ADD PRIMARY KEY (`id_admin`),
   ADD UNIQUE KEY `username` (`username`);
 
---
--- Indexes for table `detail_pesanan`
---
 ALTER TABLE `detail_pesanan`
   ADD PRIMARY KEY (`id_detail`),
   ADD KEY `fk_detail_menu` (`id_menu`),
   ADD KEY `idx_detail_order` (`id_pesanan`);
 
---
--- Indexes for table `kategori_menu`
---
 ALTER TABLE `kategori_menu`
   ADD PRIMARY KEY (`id_kategori`),
   ADD UNIQUE KEY `nama_kategori` (`nama_kategori`);
 
---
--- Indexes for table `menu`
---
 ALTER TABLE `menu`
   ADD PRIMARY KEY (`id_menu`),
   ADD KEY `fk_menu_kategori` (`id_kategori`);
 
---
--- Indexes for table `pesanan`
---
 ALTER TABLE `pesanan`
   ADD PRIMARY KEY (`id_pesanan`),
   ADD UNIQUE KEY `kode_pesanan` (`kode_pesanan`),
   ADD KEY `idx_pesanan_telepon` (`no_telepon`),
   ADD KEY `idx_pesanan_status` (`status`);
 
---
--- Indexes for table `ulasan`
---
 ALTER TABLE `ulasan`
   ADD PRIMARY KEY (`id_ulasan`),
   ADD KEY `idx_ulasan_tanggal` (`dibuat_pada`);
 
---
--- AUTO_INCREMENT for dumped tables
---
-
---
--- AUTO_INCREMENT for table `admin`
---
 ALTER TABLE `admin`
   MODIFY `id_admin` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
---
--- AUTO_INCREMENT for table `detail_pesanan`
---
 ALTER TABLE `detail_pesanan`
   MODIFY `id_detail` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `kategori_menu`
---
 ALTER TABLE `kategori_menu`
   MODIFY `id_kategori` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
---
--- AUTO_INCREMENT for table `menu`
---
 ALTER TABLE `menu`
   MODIFY `id_menu` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
---
--- AUTO_INCREMENT for table `pesanan`
---
 ALTER TABLE `pesanan`
   MODIFY `id_pesanan` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
--- AUTO_INCREMENT for table `ulasan`
---
 ALTER TABLE `ulasan`
   MODIFY `id_ulasan` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
 
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `detail_pesanan`
---
 ALTER TABLE `detail_pesanan`
   ADD CONSTRAINT `fk_detail_menu` FOREIGN KEY (`id_menu`) REFERENCES `menu` (`id_menu`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_detail_pesanan` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON DELETE CASCADE ON UPDATE CASCADE;
 
---
--- Constraints for table `menu`
---
 ALTER TABLE `menu`
   ADD CONSTRAINT `fk_menu_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `kategori_menu` (`id_kategori`) ON DELETE SET NULL ON UPDATE CASCADE;
 COMMIT;
 
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
