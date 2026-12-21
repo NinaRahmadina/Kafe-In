@@ -78,6 +78,13 @@ try {
     if (mb_strlen($name) < 2 || mb_strlen($name) > 50) out(['ok' => false, 'message' => 'Nama harus terdiri dari 2–50 karakter.'], 422);
     if ($rating < 1 || $rating > 5) out(['ok' => false, 'message' => 'Pilih rating dari 1 sampai 5.'], 422);
     if (mb_strlen($review) < 10 || mb_strlen($review) > 500) out(['ok' => false, 'message' => 'Ulasan harus terdiri dari 10–500 karakter.'], 422);
+    $c = $pdo->prepare("SELECT p.id_pesanan, d.nama_menu FROM pesanan p JOIN detail_pesanan d ON d.id_pesanan=p.id_pesanan WHERE p.kode_pesanan=? AND d.id_menu=? AND p.status<>'Dibatalkan' LIMIT 1");
+    $c->execute([$orderCode, $menuId]);
+    $ord = $c->fetch();
+    if (!$ord) out(['ok' => false, 'message' => 'Kamu hanya bisa mengulas menu yang pernah dipesan.'], 403);
+    $dup = $pdo->prepare('SELECT 1 FROM ulasan WHERE id_pesanan=? AND id_menu=? LIMIT 1');
+    $dup->execute([$ord['id_pesanan'], $menuId]);
+    if ($dup->fetchColumn()) out(['ok' => false, 'message' => 'Menu ini sudah kamu ulas.'], 409);
     $st = $pdo->prepare(
     'INSERT INTO ulasan
     (nama,rating,isi_ulasan,id_pesanan,id_menu,nama_menu)
