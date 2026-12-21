@@ -124,6 +124,7 @@
       page = "beranda";
     setActive(page);
     document.body.classList.toggle("subpage-open", page !== "beranda");
+    updateCartCount();
     if (hero) hero.hidden = page !== "beranda";
     if (homeSearchWrap) homeSearchWrap.hidden = page !== "beranda";
     if (updateHash && location.hash !== `#${page}`)
