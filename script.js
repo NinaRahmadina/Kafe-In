@@ -116,7 +116,7 @@
         "beranda",
         "ulasan",
         "pesanan",
-        "kerajang",
+        "keranjang",
         "detail-pesanan",
         "pembayaran",
       ].includes(page)
