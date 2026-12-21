@@ -107,7 +107,7 @@
     const orderBtn = document.getElementById("orderNowButton");
     if (orderBtn && orderBtn.dataset.bound !== "1") {
       orderBtn.dataset.bound = "1";
-      orderBtn.addEventListener("click", () => loadPage("detail-pesanan"));
+      orderBtn.addEventListener("click", () => loadPage("keranjang"));
     }
   }
   async function loadPage(page, updateHash = true) {
@@ -116,6 +116,7 @@
         "beranda",
         "ulasan",
         "pesanan",
+        "kerajang",
         "detail-pesanan",
         "pembayaran",
       ].includes(page)
@@ -143,6 +144,10 @@
       }
       return;
     }
+    if (page === "keranjang") {
+  await renderCartPage();
+  return;
+}
     if (page === "detail-pesanan") {
       await renderOrderDetails();
       return;
@@ -268,6 +273,137 @@
       })
       .filter(Boolean);
   }
+  
+async function renderCartPage() {
+  setActive("beranda");
+
+  content.innerHTML =
+    '<div class="loading">Memuat keranjang...</div>';
+
+  try {
+    const items = await getMenuData();
+
+    const draw = () => {
+      const lines = cartLines(items);
+
+      if (!lines.length) {
+        content.innerHTML = `
+          <div class="empty">
+            Keranjang masih kosong.
+          </div>
+          <button class="btn primary" id="backMenu">
+            Pilih Menu
+          </button>
+        `;
+
+        document.getElementById("backMenu").onclick =
+          () => loadPage("beranda");
+
+        return;
+      }
+
+      const total = lines.reduce(
+        (sum, x) => sum + Number(x.price) * x.qty,
+        0
+      );
+
+      content.innerHTML = `
+        <div class="section-title">
+          <div>
+            <div class="kicker">PESANANMU</div>
+            <h2>Keranjang <em>belanja.</em></h2>
+          </div>
+          <p>Periksa menu sebelum melanjutkan pesanan.</p>
+        </div>
+
+        <section class="form-card">
+          <h3>Menu yang dipilih</h3>
+
+          <div class="cart-list">
+            ${lines.map(x => `
+              <article class="cart-item">
+                <div class="cart-art">
+                  ${x.image
+                    ? `<img src="${safeText(x.image)}"
+                       alt="${safeText(x.name)}">`
+                    : "☕"}
+                </div>
+
+                <div>
+                  <h4>${safeText(x.name)}</h4>
+                  <span class="price">
+                    ${rupiah(x.price)}
+                  </span>
+
+                  <div class="qty">
+                    <button data-minus="${x.id}">−</button>
+                    <span>${x.qty}</span>
+                    <button data-plus="${x.id}">+</button>
+                  </div>
+                </div>
+
+                <button class="remove"
+                  data-remove="${x.id}">×</button>
+              </article>
+            `).join("")}
+          </div>
+
+          <div class="sumrow total">
+            <span>Total sementara</span>
+            <strong>${rupiah(total)}</strong>
+          </div>
+
+          <button class="btn primary block"
+            id="continueOrder">
+            Lanjutkan Pesanan →
+          </button>
+        </section>
+      `;
+
+      const box = content.querySelector(".cart-list");
+
+      box.querySelectorAll("[data-plus]").forEach(b => {
+        b.onclick = () => {
+          const c = readCart();
+          const id = b.dataset.plus;
+          c[id] = Math.min(99, (Number(c[id]) || 0) + 1);
+          saveCart(c);
+          draw();
+        };
+      });
+
+      box.querySelectorAll("[data-minus]").forEach(b => {
+        b.onclick = () => {
+          const c = readCart();
+          const id = b.dataset.minus;
+          c[id]--;
+          if (c[id] <= 0) delete c[id];
+          saveCart(c);
+          draw();
+        };
+      });
+
+      box.querySelectorAll("[data-remove]").forEach(b => {
+        b.onclick = () => {
+          const c = readCart();
+          delete c[b.dataset.remove];
+          saveCart(c);
+          draw();
+        };
+      });
+
+      document.getElementById("continueOrder").onclick =
+        () => loadPage("detail-pesanan");
+    };
+
+    draw();
+
+  } catch (err) {
+    content.innerHTML =
+      `<div class="empty">${safeText(err.message)}</div>`;
+  }
+}
+
   async function renderOrderDetails() {
     setActive("beranda");
     content.innerHTML =
